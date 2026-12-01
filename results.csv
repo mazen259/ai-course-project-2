@@ -1,0 +1,25 @@
+scenario,algorithm,solved,actions,energy,expanded,median_ms,repeats,python,plan
+studio,DFS,True,14,16,14,0.011888,101,3.12.14,Up Right Right Right Right Down Clean Up Left Down Down Right Down Clean
+studio,BFS,True,8,14,28,0.025608,101,3.12.14,Right Right Right Right Clean Down Down Clean
+studio,UCS,True,10,10,32,0.039919,101,3.12.14,Up Right Right Right Right Down Clean Down Down Clean
+studio,IDA*,True,10,10,12,0.018497,101,3.12.14,Up Right Right Right Right Down Clean Down Down Clean
+studio,A*,True,10,10,22,0.043614,101,3.12.14,Down Down Right Right Right Right Clean Up Up Clean
+studio,Greedy,True,8,14,8,0.022985,101,3.12.14,Right Right Right Right Clean Down Down Clean
+detour,DFS,True,7,7,7,0.005318,101,3.12.14,Up Right Right Right Right Down Clean
+detour,BFS,True,7,7,15,0.012989,101,3.12.14,Up Right Right Right Right Down Clean
+detour,UCS,True,7,7,15,0.017136,101,3.12.14,Up Right Right Right Right Down Clean
+detour,IDA*,True,7,7,8,0.009804,101,3.12.14,Up Right Right Right Right Down Clean
+detour,A*,True,7,7,10,0.017366,101,3.12.14,Up Right Right Right Right Down Clean
+detour,Greedy,True,7,7,7,0.011587,101,3.12.14,Up Right Right Right Right Down Clean
+mixed,DFS,True,14,16,14,0.011177,101,3.12.14,Up Up Up Clean Right Right Right Right Clean Down Down Down Left Clean
+mixed,BFS,True,14,16,105,0.093079,101,3.12.14,Up Up Up Clean Right Right Right Right Clean Down Down Down Left Clean
+mixed,UCS,True,14,16,114,0.149132,101,3.12.14,Right Right Right Clean Up Right Up Up Clean Left Left Left Left Clean
+mixed,IDA*,True,14,16,128,0.280045,101,3.12.14,Up Up Up Clean Right Right Right Right Clean Down Down Down Left Clean
+mixed,A*,True,14,16,69,0.137695,101,3.12.14,Right Right Right Clean Up Right Up Up Clean Left Left Left Left Clean
+mixed,Greedy,True,20,34,37,0.075392,101,3.12.14,Up Right Right Up Up Right Right Clean Left Left Left Left Clean Right Right Down Down Right Down Clean
+clean,DFS,True,0,0,0,0.000341,101,3.12.14,
+clean,BFS,True,0,0,0,0.000430,101,3.12.14,
+clean,UCS,True,0,0,0,0.000551,101,3.12.14,
+clean,IDA*,True,0,0,0,0.000561,101,3.12.14,
+clean,A*,True,0,0,0,0.000631,101,3.12.14,
+clean,Greedy,True,0,0,0,0.000631,101,3.12.14,

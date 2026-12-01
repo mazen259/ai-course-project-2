@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133a34"><title>Smart Vacuum Cleaner · AIM 315</title><link rel="stylesheet" href="style.css">
+<script defer src="vendor/brython.js"></script><script defer src="vendor/brython_stdlib.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="bar"><span class="brand"><i class="logo" aria-hidden="true"></i> Sweep Lab</span><span class="course">AIM 315 <span>/</span> Artificial Intelligence</span></div></header>
+<main><div class="intro"><h1>Smart Vacuum Cleaner</h1><p>Plan a cleaning route, replay each move, and compare the energy used.</p></div>
+<div class="workspace"><section class="panel controls"><h2>Simulation setup</h2><div class="controls-inner">
+<label for="scenario">Floor plan</label><select id="scenario"></select>
+<label for="algorithm">Search algorithm</label><select id="algorithm"></select><p class="hint" id="hint"></p>
+<div class="costs"><h3>Action costs</h3><div><span>Enter tile</span><b>1</b></div><div><span>Enter carpet</span><b>3</b></div><div><span>Clean a patch</span><b>1</b></div></div>
+<button class="primary" id="run" disabled><span aria-hidden="true">▷</span> Run search</button><button id="compare" disabled>Compare algorithms</button></div></section>
+<section class="panel map"><div class="map-head"><h2 id="floorName">Floor plan</h2><span id="patches"></span></div>
+<div class="board-wrap"><div class="blueprint"><div id="board" aria-label="Room grid"></div></div></div>
+<div class="legend"><span><i class="keybot"></i>Vacuum</span><span><i class="keydirt"></i>Dirt</span><span><i class="keyrug"></i>Carpet</span><span><i class="keyblock"></i>Furniture</span></div>
+<div class="playbar"><button id="back" aria-label="Previous action" disabled>‹</button><button id="play" disabled>Play</button><button id="next" aria-label="Next action" disabled>›</button><input id="seek" type="range" min="0" max="0" value="0" aria-label="Replay position" disabled><span id="step">Step 0 / 0</span></div></section></div>
+<section class="panel results" aria-live="polite"><div class="result-head"><h2>Cleaning plan</h2><span id="state">Loading Python…</span></div><div id="result"></div></section>
+<section class="panel comparison" id="comparison" hidden><div class="result-head"><h2>Algorithm comparison</h2><span id="pair"></span></div><div class="scroll"><table><thead><tr><th>Algorithm</th><th>Outcome</th><th>Actions</th><th>Energy</th><th>Expanded</th><th>Time (ms)</th></tr></thead><tbody></tbody></table></div><p class="footnote">Times measure one search in this browser.</p></section>
+<nav id="files" class="panel files" aria-label="Project files" hidden><h2>Project files</h2><div><a href="downloads/Smart-Vacuum-Cleaner.zip" download>Download full project</a><a href="downloads/Smart-Vacuum-Cleaner.pptx" download>PowerPoint</a><a href="downloads/README.md" download>README</a><a href="downloads/Report.pdf" download>Report (PDF)</a></div></nav>
+<footer><span>Sweep Lab</span><span>Intelligent Agents &amp; Search</span></footer></main>
+<script type="text/python">
+from browser import window
+from search_engine import SCENARIOS, ALGORITHMS, search
+import json
+
+def solve(scenario, algorithm):
+    return json.dumps(search(scenario, algorithm))
+
+window.solveVacuum = solve
+window.initLab(json.dumps([SCENARIOS, ALGORITHMS]))
+</script></body></html>
